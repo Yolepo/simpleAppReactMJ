@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Paper, TextField, Typography, Button, Stack } from "@mui/material";
 import { useAuth } from "../contexts/AuthContextProvider.tsx";
@@ -12,6 +12,7 @@ export default function LoginPage() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    // @ts-ignore
     const ok = await login(form);
     if (!ok) return setError("Identifiants invalides.");
     navigate("/app/form", { replace: true });

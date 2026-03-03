@@ -1,4 +1,3 @@
-import React from "react";
 import { Stack, Alert } from "@mui/material";
 import PersonForm from "../components/PersonFormComponent.tsx";
 import { usePeople } from "../contexts/PeopleContextProvider.tsx";

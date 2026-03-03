@@ -1,4 +1,3 @@
-import React from "react";
 import PeopleTable from "../components/PeopleTableComponent.tsx";
 import { usePeople } from "../contexts/PeopleContextProvider.tsx";
 

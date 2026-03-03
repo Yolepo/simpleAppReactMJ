@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
     Paper,
     Typography,
@@ -75,8 +75,34 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
 
     const getGenreLabel = (value: string) => GENRES.find((g) => g.value === value)?.label ?? value;
 
+    const [search, setSearch] = useState("");
+
+    const filteredRows = useMemo(() => {
+        const q = search.trim().toLocaleLowerCase("fr");
+        if (!q) return rawRows;
+
+        const rowToText = (row: any) => {
+            const genreLabel = getGenreLabel(row.genre);
+            const gpsText = row.gps ? `${row.gps.lat}, ${row.gps.lng}` : "";
+            return [
+                row.nom,
+                row.prenom,
+                row.age,
+                row.adresse,
+                row.genre,
+                genreLabel,
+                gpsText,
+            ]
+                .filter((v) => v != null)
+                .join(" ")
+                .toLocaleLowerCase("fr");
+        };
+
+        return rawRows.filter((row: any) => rowToText(row).includes(q));
+    }, [rawRows, search]);
+
     const allRows = useMemo(() => {
-        const copy = [...rawRows];
+        const copy = [...filteredRows];
 
         const getSortableValue = (row: any): unknown => {
             switch (sortKey) {
@@ -105,8 +131,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
         });
 
         return copy;
-    }, [rawRows, sortKey, sortDirection, rowIndexById]);
-
+    }, [filteredRows, sortKey, sortDirection, rowIndexById]);
 
     const [selectedIds, setSelectedIds] = useState<Set<RowId>>(() => new Set());
 
@@ -123,6 +148,10 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
     }, [rawRows]);
 
     const [windowStart, setWindowStart] = useState(0);
+
+    useEffect(() => {
+        setWindowStart(0);
+    }, [search]);
 
     useEffect(() => {
         setWindowStart((prev) => clamp(prev, 0, Math.max(0, allRows.length - MAX_RENDERED_ROWS)));
@@ -245,11 +274,22 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
                 </Button>
             </Stack>
 
+            <TextField
+                label="Rechercher"
+                placeholder="Filtrer sur toutes les colonnes…"
+                value={search}
+                fullWidth
+                size="small"
+                sx={{ mb: 2 }}
+                onChange={(e) => setSearch(e.target.value)}
+                onKeyUp={(e) => setSearch((e.target as HTMLInputElement).value)}
+            />
+
             <TableContainer
                 sx={{
                     maxHeight: "80vh",
                     width: "auto",
-                    overflowX: "auto"
+                    overflowX: "auto",
                 }}
                 onScroll={handleScroll}
             >

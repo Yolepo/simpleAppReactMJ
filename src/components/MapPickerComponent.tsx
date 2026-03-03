@@ -51,14 +51,16 @@ export default function MapPickerComponent({
   value: LatLng | null;
   onChange: (pos: LatLng) => void;
   height?: number;
+  testId?: string;
 }) {
   const center = useMemo<LatLng>(() => value ?? { lat: 48.8566, lng: 2.3522 }, [value]);
 
   return (
-      <Box sx={{ height, width: "100%", borderRadius: 1, overflow: "hidden", backgroundColor:"red"}}>
+      <Box
+          data-testid="gps-map"
+          sx={{ height, width: "100%", borderRadius: 1, overflow: "hidden", backgroundColor: "red" }}
+      >
         <MapContainer
-            key="osm-map"  // aide en dev (StrictMode) si Leaflet "bloque"
-
             center={center}
             zoom={value ? 14 : 5}
             style={{ height: "100%", width: "100%" }}
@@ -67,7 +69,7 @@ export default function MapPickerComponent({
           <InvalidateSizeOnMount />
 
           <TileLayer
-              attribution='&copy; OpenStreetMap contributors'
+              attribution="&copy; OpenStreetMap contributors"
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
