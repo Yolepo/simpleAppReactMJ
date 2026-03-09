@@ -25,6 +25,12 @@ export default function AppLayout() {
         navigate("/login", {replace: true});
     };
 
+    const openNewTab = () => {
+        // Ouvre la même URL (donc la même route /app/form, /app/list, etc.)
+        // noopener/noreferrer évite que le nouvel onglet puisse contrôler l’onglet d’origine
+        window.open(window.location.href, "_blank", "noopener,noreferrer");
+    };
+
     return (
         <Box sx={{minHeight: "100vh"}}>
             <AppBar position="static">
@@ -42,7 +48,12 @@ export default function AppLayout() {
                     <Button color="inherit" component={RouterLink} to="/app/map">
                         Carte
                     </Button>
-
+                    <Button color="inherit" component={RouterLink} to="/app/tauri-demo">
+                        Tauri Demo
+                    </Button>
+                    <Button color="inherit" onClick={openNewTab}>
+                        Nouvel onglet
+                    </Button>
                     <IconButton color="inherit" onClick={toggleMode} aria-label="toggle theme">
                         {mode === "dark" ? <LightModeIcon/> : <DarkModeIcon/>}
                     </IconButton>

@@ -133,7 +133,6 @@ export default function PersonForm({onSubmit, submitLabel = "Ajouter"}) {
                             value={form.gpsLat}
                             onChange={(e) => setForm((f) => ({...f, gpsLat: e.target.value}))}
                             fullWidth
-                            required
                         />
                     </Grid>
                     <Grid size={{xs: 12, sm: 6}}>
@@ -142,7 +141,6 @@ export default function PersonForm({onSubmit, submitLabel = "Ajouter"}) {
                             value={form.gpsLng}
                             onChange={(e) => setForm((f) => ({...f, gpsLng: e.target.value}))}
                             fullWidth
-                            required
                         />
                     </Grid>
 

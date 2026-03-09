@@ -5,6 +5,7 @@ import ListPage from "./pages/ListPage";
 import ProtectedRoute from "./routes/ProtectedRouteComponent.tsx";
 import AppLayout from "./components/AppLayout";
 import MapPage from "./pages/MapPageWithMarkers.tsx";
+import TauriDemoPage from "./pages/TauriDemoPage.tsx";
 
 export default function App() {
     return (
@@ -24,6 +25,7 @@ export default function App() {
                     <Route path="form" element={<FormPage />} />
                     <Route path="list" element={<ListPage />} />
                     <Route path="map" element={<MapPage />} />
+                    <Route path="tauri-demo" element={<TauriDemoPage />} />
                 </Route>
 
                 <Route path="*" element={<Navigate to="/login" replace />} />

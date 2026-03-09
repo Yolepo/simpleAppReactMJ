@@ -57,7 +57,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
 
     const rowIndexById = useMemo(() => {
         const map = new Map<RowId, number>();
-        rawRows.forEach((r: any, i: number) => map.set(r.id, i));
+        rawRows.forEach((r, i: number) => map.set(r.id, i));
         return map;
     }, [rawRows]);
 
@@ -81,7 +81,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
         const q = search.trim().toLocaleLowerCase("fr");
         if (!q) return rawRows;
 
-        const rowToText = (row: any) => {
+        const rowToText = (row) => {
             const genreLabel = getGenreLabel(row.genre);
             const gpsText = row.gps ? `${row.gps.lat}, ${row.gps.lng}` : "";
             return [
@@ -98,13 +98,13 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
                 .toLocaleLowerCase("fr");
         };
 
-        return rawRows.filter((row: any) => rowToText(row).includes(q));
+        return rawRows.filter((row) => rowToText(row).includes(q));
     }, [rawRows, search]);
 
     const allRows = useMemo(() => {
         const copy = [...filteredRows];
 
-        const getSortableValue = (row: any): unknown => {
+        const getSortableValue = (row): unknown => {
             switch (sortKey) {
                 case "__index":
                     return rowIndexById.get(row.id) ?? 0;
@@ -136,9 +136,10 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
     const [selectedIds, setSelectedIds] = useState<Set<RowId>>(() => new Set());
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSelectedIds((prev) => {
             if (prev.size === 0) return prev;
-            const allowed = new Set(rawRows.map((r: any) => r.id));
+            const allowed = new Set(rawRows.map((r) => r.id));
             const next = new Set<RowId>();
             prev.forEach((id) => {
                 if (allowed.has(id)) next.add(id);
@@ -150,10 +151,12 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
     const [windowStart, setWindowStart] = useState(0);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setWindowStart(0);
     }, [search]);
 
     useEffect(() => {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setWindowStart((prev) => clamp(prev, 0, Math.max(0, allRows.length - MAX_RENDERED_ROWS)));
     }, [allRows.length]);
 
@@ -175,7 +178,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
         if (nextStart !== windowStart) setWindowStart(nextStart);
     };
 
-    const windowIds = useMemo(() => windowRows.map((r: any) => r.id as RowId), [windowRows]);
+    const windowIds = useMemo(() => windowRows.map((r) => r.id as RowId), [windowRows]);
 
     const selectedWindowCount = useMemo(() => {
         let count = 0;
@@ -212,7 +215,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
     const [editing, setEditing] = useState<any | null>(null);
     const [editForm, setEditForm] = useState<any | null>(null);
 
-    const openEdit = (person: any) => {
+    const openEdit = (person) => {
         setEditing(person);
         setEditForm({
             nom: person.nom,
@@ -393,7 +396,7 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
                             </TableRow>
                         )}
 
-                        {windowRows.map((p: any) => {
+                        {windowRows.map((p) => {
                             const idx = rowIndexById.get(p.id);
                             const indexLabel = typeof idx === "number" ? idx + 1 : "";
                             const checked = selectedIds.has(p.id);
@@ -449,34 +452,34 @@ export default function PeopleTable({ people, onDelete, onDeleteMany, onUpdate }
                             <TextField
                                 label="Nom"
                                 value={editForm.nom}
-                                onChange={(e) => setEditForm((f: any) => ({ ...f, nom: e.target.value }))}
+                                onChange={(e) => setEditForm((f) => ({ ...f, nom: e.target.value }))}
                                 fullWidth
                             />
                             <TextField
                                 label="Prénom"
                                 value={editForm.prenom}
-                                onChange={(e) => setEditForm((f: any) => ({ ...f, prenom: e.target.value }))}
+                                onChange={(e) => setEditForm((f) => ({ ...f, prenom: e.target.value }))}
                                 fullWidth
                             />
                             <TextField
                                 label="Âge"
                                 type="number"
                                 value={editForm.age}
-                                onChange={(e) => setEditForm((f: any) => ({ ...f, age: e.target.value }))}
+                                onChange={(e) => setEditForm((f) => ({ ...f, age: e.target.value }))}
                                 inputProps={{ min: 0 }}
                                 fullWidth
                             />
                             <TextField
                                 label="Adresse"
                                 value={editForm.adresse}
-                                onChange={(e) => setEditForm((f: any) => ({ ...f, adresse: e.target.value }))}
+                                onChange={(e) => setEditForm((f) => ({ ...f, adresse: e.target.value }))}
                                 fullWidth
                             />
                             <TextField
                                 select
                                 label="Genre"
                                 value={editForm.genre}
-                                onChange={(e) => setEditForm((f: any) => ({ ...f, genre: e.target.value }))}
+                                onChange={(e) => setEditForm((f) => ({ ...f, genre: e.target.value }))}
                                 fullWidth
                             >
                                 {GENRES.map((g) => (
