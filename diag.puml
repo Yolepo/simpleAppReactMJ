@@ -1,0 +1,55 @@
+@startuml
+skinparam handwritten false
+skinparam monochrome false
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Architecture de tauri-bridge.ts
+
+package "Frontend (React)" {
+    component [TauriDemoPage.tsx] as UI
+    component [tauri-bridge.ts] as Bridge << (L, #ADD1B2) Library >>
+}
+
+package "Environnements d'Exécution" {
+
+    node "Tauri App (Standalone)" {
+        component [Rust Backend] as Rust
+        interface "IPC (invoke/listen)" as NativeIPC
+    }
+
+    node "Playwright Tests" {
+        interface "window.__playwrightIPC__" as PlaywrightIPC
+    }
+
+    node "Iframe (Portail)" {
+        interface "postMessage / message" as IframeIPC
+        component [Parent Window] as Parent
+    }
+}
+
+' Relations de consommation
+UI --> Bridge : invoke("cmd", args)
+UI --> Bridge : listen("event", cb)
+
+' Logique interne du Bridge
+Bridge ..> PlaywrightIPC : 1. Si window.__playwrightIPC__ existe
+Bridge ..> IframeIPC : 2. Si window.parent != window
+Bridge ..> NativeIPC : 3. Par défaut (Native)
+
+' Détails des flux Iframe
+IframeIPC <-> Parent : "tauri-bridge-invoke" / "tauri-bridge-result"
+IframeIPC <-> Parent : "tauri-bridge-listen" / "tauri-bridge-event"
+
+' Détails du Backend Rust
+NativeIPC <-> Rust : get_ubuntu_version\nstart_monitor\nstart_scanner
+Rust --> NativeIPC : scanner-connected\nscanner-data
+
+note right of Bridge
+  Abstraction pour 3 modes :
+  1. **Playwright** : Mock via injectScript
+  2. **Iframe** : Communication via postMessage
+  3. **Standalone** : API Tauri standard
+end note
+
+@enduml
